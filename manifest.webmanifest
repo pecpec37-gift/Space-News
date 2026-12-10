@@ -1,0 +1,18 @@
+{
+  "id": "/Space-News/",
+  "name": "朝5分-宇宙ビジネスNews",
+  "short_name": "朝5分 宇宙",
+  "description": "世界の宇宙ビジネスと宇宙関連の上場銘柄のニュースを毎朝5分で読める日本語ダイジェスト（個人の情報収集用）",
+  "lang": "ja",
+  "start_url": "/Space-News/?source=homescreen",
+  "scope": "/Space-News/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f2f6",
+  "theme_color": "#141a33",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

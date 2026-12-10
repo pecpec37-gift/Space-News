@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>朝5分-宇宙ビジネスNews</title>
+<meta name="description" content="世界の宇宙ビジネスの動きと、宇宙関連の上場銘柄のニュースを、毎朝5分で読める日本語ダイジェストに。">
+<meta name="theme-color" content="#141a33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="朝5分 宇宙">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one narrow reading column like a morning paper on a phone — masthead, "4 points" briefing, then stories, trend note and the week's calendar. */
+:root{
+  --bg:#f1f2f6; --paper:#fdfdff; --ink:#172036; --muted:#5d6579; --line:#d8dbe5;
+  --dawn:#c4582a; --dawn-soft:#f8e6dc; --sky:#2f55a4;
+  --c-launch:#c4582a; --c-sat:#2f55a4; --c-explore:#6a46ad; --c-defense:#3d6b5a; --c-policy:#8a6d1f; --c-biz:#a43d5f;
+  --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1322; --paper:#171c2f; --ink:#e7e9f2; --muted:#9aa1b8; --line:#283049;
+  --dawn:#f0996a; --dawn-soft:#3a271f; --sky:#93b4f0;
+  --c-launch:#f0996a; --c-sat:#93b4f0; --c-explore:#bea2ef; --c-defense:#86c5ad; --c-policy:#e0c069; --c-biz:#ef93b2;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1322; --paper:#171c2f; --ink:#e7e9f2; --muted:#9aa1b8; --line:#283049;
+  --dawn:#f0996a; --dawn-soft:#3a271f; --sky:#93b4f0;
+  --c-launch:#f0996a; --c-sat:#93b4f0; --c-explore:#bea2ef; --c-defense:#86c5ad; --c-policy:#e0c069; --c-biz:#ef93b2;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.85;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.wrap{width:100%;min-width:0}
+.wrap>*{min-width:0;max-width:100%}
+a{color:var(--sky)}
+:focus-visible{outline:2px solid var(--dawn);outline-offset:2px;border-radius:4px}
+
+/* progress */
+.progress{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;height:4px;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));background:var(--line)}
+.progress span{display:block;height:100%;width:0;background:var(--dawn);transition:width .15s linear}
+
+/* masthead */
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:14px;font-size:13px}
+.back{color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;line-height:1.4}
+.back:hover{border-color:var(--ink)}
+.mast{display:flex;flex-direction:column;gap:10px;padding-top:8px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;color:var(--dawn);text-transform:uppercase}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,8vw,42px);line-height:1.2;margin:0;text-wrap:balance}
+h1 .sun{display:inline-block;width:.5em;height:.58em;background:var(--dawn);vertical-align:-.02em;margin-left:.18em;border-radius:.12em;clip-path:none}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:14px}
+.meta b{color:var(--ink);font-weight:700}
+.loadrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:12px 22px;background:var(--ink);color:var(--bg);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn .ic{width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%}
+.btn.spin .ic{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{font-size:13px;color:var(--muted)}
+select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+
+/* points */
+.points{background:var(--dawn-soft);border-radius:14px;padding:18px 18px 16px}
+.points h2{font-size:14px;letter-spacing:.08em;margin:0 0 8px;color:var(--dawn)}
+.points ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px;line-height:1.7}
+
+/* filter */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--co)}
+
+/* stories */
+.stories{display:flex;flex-direction:column}
+.story{padding:22px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:40px 1fr;gap:0 14px}
+.story:first-child{border-top:0;padding-top:4px}
+.mark{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-body);font-weight:700;font-size:16px;color:#fff;background:var(--co)}
+.cohead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lv{font-size:11px;font-weight:700;letter-spacing:.06em;border:1.5px solid var(--lv);color:var(--lv);border-radius:4px;padding:0 6px;line-height:1.6}
+.todo{margin-top:10px;background:var(--dawn-soft);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.todo b{color:var(--dawn);margin-right:6px}
+.story > div{min-width:0}
+.co{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--co)}
+.story h3{font-family:var(--f-display);font-size:20px;line-height:1.45;margin:2px 0 10px;text-wrap:balance}
+.story p{margin:0 0 12px}
+.why{border-left:3px solid var(--co);padding:4px 0 4px 12px;font-size:14.5px;color:var(--ink);background:none}
+.why b{color:var(--co);margin-right:6px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)}
+.done{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 12px;cursor:pointer}
+.story.read .done{background:var(--co);border-color:var(--co);color:#fff}
+.story.read h3,.story.read p{opacity:.6}
+
+/* trend + calendar */
+.trend{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:18px}
+.trend h2{font-family:var(--f-display);font-size:18px;margin:0 0 6px}
+.trend p{margin:0;font-size:15px}
+.cal h2{font-size:14px;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.cal ul{list-style:none;margin:0;padding:0}
+.cal li{display:grid;grid-template-columns:8.5em 1fr;gap:10px;padding:10px 0;border-top:1px dashed var(--line);font-size:14.5px;align-items:baseline}
+.cal time{font-family:var(--f-mono);font-size:13px;color:var(--dawn);font-variant-numeric:tabular-nums}
+.cal span{min-width:0}
+.cal span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--co);margin-right:8px}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:24px;color:var(--muted);text-align:center}
+.codes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.code{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--ink);background:var(--paper)}
+.code b{font-family:var(--f-body);font-weight:700;margin-left:4px}
+.stocks h2,.quiet h2{font-size:14px;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.sc{flex:0 0 auto;font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.3}
+.sc .c{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.sc .n{font-weight:700;white-space:nowrap}
+.sc.has{border-color:var(--dawn)}
+.sc.has .c::after{content:" ●";color:var(--dawn)}
+.sc[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sc[aria-pressed="true"] .c{color:var(--bg)}
+.quiet{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:16px 18px}
+.quiet div{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.quiet .c{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-right:3px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.7}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="https://pecpec37-gift.github.io/portal/">← TomTom TOWNSへ戻る</a>
+    <span class="status" id="clock"></span>
+  </div>
+
+  <header class="mast">
+    <div class="eyebrow">Morning Brief · Space Business</div>
+    <h1>朝5分で読む<br>宇宙ビジネスNews<span class="sun" aria-hidden="true"></span></h1>
+    <div class="meta" id="meta"><span>最新号を読み込み中…</span></div>
+    <div class="loadrow">
+      <button class="btn" id="load" type="button"><span class="ic" aria-hidden="true"></span>最新ニュースを確認</button>
+      <select id="past" aria-label="過去の号を選ぶ" hidden></select>
+    </div>
+    <div class="status" id="status" role="status"></div>
+  </header>
+
+  <main id="main" class="wrap" style="gap:28px">
+    <div class="empty">最新号を読み込んでいます…</div>
+  </main>
+
+  <p class="note">個人の情報収集用に、公開されている報道や企業・政府機関の発表をもとに日本語でまとめたものです。掲載企業の公式サイトではなく、投資助言でもありません。数字や予定は各出典・各社の開示資料で確認してください。</p>
+</div>
+
+<script>
+(function(){
+  const CO = {
+    launch:{n:"ロケット・打ち上げ",l:"打",v:"--c-launch"},
+    sat:{n:"衛星・データ",l:"衛",v:"--c-sat"},
+    explore:{n:"月・宇宙探査",l:"探",v:"--c-explore"},
+    defense:{n:"安全保障",l:"防",v:"--c-defense"},
+    policy:{n:"政策・規制",l:"政",v:"--c-policy"},
+    biz:{n:"企業・資金",l:"企",v:"--c-biz"}
+  };
+  const ORDER = ["launch","sat","explore","defense","policy","biz"];
+  const STOCKS = [
+    {c:"7011",n:"三菱重工業"},{c:"7013",n:"IHI"},{c:"9412",n:"スカパーJSAT"},
+    {c:"9348",n:"ispace"},{c:"5572",n:"リッジアイ"},{c:"402A",n:"アクセルスペース"},
+    {c:"290A",n:"Synspective"},{c:"464A",n:"QPS研究所"},{c:"186A",n:"アストロスケール"}
+  ];
+  const nameOf = c => (STOCKS.find(x => x.c === c) || {}).n || c;
+  const codesOf = it => (Array.isArray(it.codes) ? it.codes : []).map(String);
+  let stock = "";
+  const LV = {};
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const safeUrl = u => /^https?:\/\//i.test(String(u||"")) ? u : "#";
+  let list = [], current = null, filter = "all";
+  const cache = {};
+
+  const APP = (location.pathname.split("/").filter(Boolean)[0] || "app").toLowerCase();
+  const artId = it => { const t = String((it && it.headline) || "") + "|" + String((it && it.url) || ""); let h = 5381; for(let i=0;i<t.length;i++){ h = ((h << 5) + h + t.charCodeAt(i)) >>> 0; } return h.toString(36); };
+  const store = {
+    get(k){ try{ return JSON.parse(localStorage.getItem(k) || "null"); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  };
+
+  function tick(){
+    const d = new Date();
+    $("clock").textContent = d.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"short"}) + " " +
+      d.toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"});
+  }
+  tick(); setInterval(tick, 30000);
+
+  async function getJSON(path){
+    const r = await fetch(path + "?t=" + Date.now(), {cache:"no-store"});
+    if(!r.ok) throw new Error(String(r.status));
+    return r.json();
+  }
+  const NEWS_BASE = "https://raw.githubusercontent.com/pecpec37-gift/Space-News/news/";
+  const SRC = {};
+  async function getIndexes(){
+    const [a, b] = await Promise.allSettled([getJSON(NEWS_BASE + "data/index.json"), getJSON("data/index.json")]);
+    const map = {};
+    [[a, "news"], [b, "main"]].forEach(([res, src]) => {
+      if(res.status !== "fulfilled") return;
+      (res.value.editions || []).forEach(e => { if(e && e.date && !map[e.date]){ map[e.date] = e; SRC[e.date] = src; } });
+    });
+    if(a.status !== "fulfilled" && b.status !== "fulfilled") throw new Error("index");
+    return Object.values(map).sort((x,y) => x.date < y.date ? 1 : -1).slice(0, 30);
+  }
+  async function loadEdition(date){
+    const paths = SRC[date] === "main" ? ["", NEWS_BASE] : [NEWS_BASE, ""];
+    try{ return await getJSON(paths[0] + "data/editions/" + date + ".json"); }
+    catch(e){ return await getJSON(paths[1] + "data/editions/" + date + ".json"); }
+  }
+  async function getEdition(date){
+    if(!cache[date]) cache[date] = await loadEdition(date);
+    return cache[date];
+  }
+
+  function readKey(){ return "read:" + APP + ":" + (current ? current.date : ""); }
+
+  function render(){
+    const e = current;
+    if(!e) return;
+    const all = e.items || [];
+    if(filter !== "all" && !all.some(it => it.cat === filter)) filter = "all";
+    const newsCodes = new Set(all.flatMap(codesOf));
+    if(stock && !newsCodes.has(stock)) stock = "";
+    const items = all.filter(it => (filter === "all" || it.cat === filter) && (!stock || codesOf(it).includes(stock)));
+    const read = store.get(readKey()) || [];
+    $("meta").innerHTML = `<span><b>${esc(e.label)}</b></span><span>対象期間 ${esc(e.coverage)}</span><span>約${esc(e.minutes)}分</span><span>${all.length}本</span>`;
+
+    const present = ORDER.filter(k => all.some(it => it.cat === k));
+    const chips = [`<button class="chip" type="button" data-f="all" aria-pressed="${filter==="all"}">すべて</button>`]
+      .concat(present.map(k => `<button class="chip" type="button" data-f="${k}" aria-pressed="${filter===k}" style="--co:var(${CO[k].v})"><span class="dot"></span>${CO[k].n}</button>`)).join("");
+
+    const stories = items.map(it => {
+      const c = CO[it.cat] || {n:it.cat,l:"?",v:"--muted"};
+      const idx = all.indexOf(it);
+      const isRead = read.includes(artId(it));
+      return `<article class="story${isRead?" read":""}" style="--co:var(${c.v})">
+        <div class="mark" aria-hidden="true">${c.l}</div>
+        <div>
+          <div class="cohead"><span class="co">${esc(c.n)}</span>${(Array.isArray(it.lines)?it.lines:[]).map(x => `<span class="lv" style="--lv:var(--muted)">${esc(x)}</span>`).join("")}</div>
+          ${codesOf(it).length ? `<div class="codes">${codesOf(it).map(c => `<span class="code">${esc(c)}<b>${esc(nameOf(c))}</b></span>`).join("")}</div>` : ""}
+          <h3>${esc(it.headline)}</h3>
+          <p>${esc(it.body)}</p>
+          <div class="why"><b>なぜ重要か</b>${esc(it.why)}</div>
+          ${it.stock ? `<div class="todo"><b>銘柄への関係</b>${esc(it.stock)}</div>` : ""}
+          <div class="foot"><span>出典：<a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${esc(it.src)}</a></span>
+          <button class="done" type="button" data-i="${idx}">${isRead?"読んだ ✓":"読んだ"}</button></div>
+        </div></article>`;
+    }).join("");
+
+    const sorted = STOCKS.slice().sort((a,b) => newsCodes.has(b.c) - newsCodes.has(a.c));
+    const strip = sorted.map(x => `<button class="sc${newsCodes.has(x.c)?" has":""}" type="button" data-s="${esc(x.c)}" aria-pressed="${stock===x.c}"><span class="c">${esc(x.c)}</span><span class="n">${esc(x.n)}</span></button>`).join("");
+    const quietList = STOCKS.filter(x => !newsCodes.has(x.c));
+    const cal = (e.calendar||[]).map(x => `<li style="--co:var(${(CO[x.cat]||{v:"--muted"}).v})"><time>${esc(x.when)}</time><span>${esc(x.what)}</span></li>`).join("");
+
+    $("main").innerHTML = `
+      <section class="points" aria-label="今日のポイント">
+        <h2>まずはこれだけ</h2>
+        <ol>${(e.points||[]).map(p => `<li>${esc(p)}</li>`).join("")}</ol>
+      </section>
+      <nav class="chips" aria-label="ジャンルで絞り込む">${chips}</nav>
+      <section class="stocks"><h2>注目銘柄（●＝今日のニュースあり）</h2><nav class="strip" aria-label="銘柄で絞り込む">${strip}</nav></section>
+      <section class="stories">${stories || '<div class="empty">この条件のニュースはこの号にありません。</div>'}</section>
+      ${quietList.length && !stock && filter==="all" ? `<section class="quiet"><h2>目立ったニュースなし（${quietList.length}銘柄）</h2><div>${quietList.map(x => `<span><span class="c">${esc(x.c)}</span>${esc(x.n)}</span>`).join("")}</div></section>` : ""}
+      ${e.trend ? `<section class="trend"><h2>${esc(e.trend.title)}</h2><p>${esc(e.trend.body)}</p></section>` : ""}
+      ${cal ? `<section class="cal"><h2>今後の予定（日本時間）</h2><ul>${cal}</ul></section>` : ""}`;
+    onScroll();
+  }
+
+  $("main").addEventListener("click", ev => {
+    const chip = ev.target.closest(".chip");
+    const sc = ev.target.closest(".sc");
+    if(sc){ stock = stock === sc.dataset.s ? "" : sc.dataset.s; render(); return; }
+    if(chip){ filter = chip.dataset.f; store.set("filter:" + APP, filter); render(); return; }
+    const done = ev.target.closest(".done");
+    if(done){
+      const id = artId((current.items || [])[Number(done.dataset.i)]), k = readKey();
+      const r = new Set(store.get(k) || []);
+      r.has(id) ? r.delete(id) : r.add(id);
+      store.set(k, [...r]); render();
+    }
+  });
+
+  function fillPast(){
+    const sel = $("past");
+    if(list.length < 2){ sel.hidden = true; return; }
+    sel.innerHTML = list.map(x => `<option value="${esc(x.date)}"${current && x.date===current.date?" selected":""}>${esc(x.label)}</option>`).join("");
+    sel.hidden = false;
+  }
+  $("past").addEventListener("change", async ev => {
+    try{ current = await getEdition(ev.target.value); render(); window.scrollTo({top:0}); }
+    catch(e){ $("status").textContent = "この号を読み込めませんでした。"; }
+  });
+
+  async function load(){
+    const btn = $("load");
+    btn.disabled = true; btn.classList.add("spin");
+    $("status").textContent = "最新号を確認しています…";
+    const before = current && current.date;
+    try{
+      list = await getIndexes();
+      if(!list.length){
+        $("meta").innerHTML = "<span>まだ号がありません</span>";
+        $("main").innerHTML = '<div class="empty">まだ号が届いていません。毎朝6時35分ごろに新しい号が追加されます。</div>';
+        $("status").textContent = "";
+        return;
+      }
+      delete cache[list[0].date];
+      current = await getEdition(list[0].date);
+      const t = new Date().toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"});
+      $("status").textContent = (before && before === current.date ? "新しい号はまだありません（" : "最新号を表示しています（") + t + " 確認）";
+      render(); fillPast();
+    }catch(err){
+      $("status").textContent = "読み込めませんでした。通信状態を確認して、もう一度押してください。";
+      if(!current) $("meta").innerHTML = "<span>オフライン</span>";
+    }finally{
+      btn.disabled = false; btn.classList.remove("spin");
+    }
+  }
+  $("load").addEventListener("click", load);
+
+  function onScroll(){
+    const h = document.documentElement.scrollHeight - innerHeight;
+    $("bar").style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + "%";
+  }
+  addEventListener("scroll", onScroll, {passive:true});
+  document.addEventListener("visibilitychange", () => {
+    if(document.visibilityState === "visible" && current && current.date < new Date(Date.now()+9*3600e3).toISOString().slice(0,10)) load();
+  });
+
+  const f = store.get("filter:" + APP); if(f) filter = f;
+  load();
+})();
+</script>
+</body>
+</html>
